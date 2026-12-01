@@ -8,22 +8,15 @@ import (
 
 var example = []string{}
 
-func TestPart01(t *testing.T) {
-	result := Part01(example)
-	if result == util.NotImplemented {
+func TestSolve(t *testing.T) {
+	first, second := Solve(example)
+	if first == util.NotImplemented && second == util.NotImplemented {
 		t.Skip(util.NotImplemented)
 	}
-	if want := ""; result != want {
-		t.Errorf("got %s, want %s", result, want)
+	if want := ""; first != want {
+		t.Errorf("part 1: got %s, want %s", first, want)
 	}
-}
-
-func TestPart02(t *testing.T) {
-	result := Part02(example)
-	if result == util.NotImplemented {
-		t.Skip(util.NotImplemented)
-	}
-	if want := ""; result != want {
-		t.Errorf("got %s, want %s", result, want)
+	if want := ""; second != want {
+		t.Errorf("part 2: got %s, want %s", second, want)
 	}
 }

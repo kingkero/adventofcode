@@ -38,15 +38,3 @@ func Solve(input []string) (string, string) {
 	return strconv.FormatUint(found[0].id*found[1].id*found[2].id, 10),
 		strconv.FormatUint(found[length-1].id*found[length-2].id*found[length-3].id, 10)
 }
-
-func Part01(input []string) string {
-	first, _ := Solve(input)
-
-	return first
-}
-
-func Part02(input []string) string {
-	_, second := Solve(input)
-
-	return second
-}

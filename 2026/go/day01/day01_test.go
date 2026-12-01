@@ -1,10 +1,6 @@
 package day01
 
-import (
-	"testing"
-
-	"github.com/kingkero/adventofcode/2026/go/util"
-)
+import "testing"
 
 var example = []string{"57",
 	"57",
@@ -28,22 +24,12 @@ var example = []string{"57",
 	"43",
 	"76"}
 
-func TestPart01(t *testing.T) {
-	result := Part01(example)
-	if result == util.NotImplemented {
-		t.Skip(util.NotImplemented)
+func TestSolve(t *testing.T) {
+	first, second := Solve(example)
+	if want := "186276"; first != want {
+		t.Errorf("part 1: got %s, want %s", first, want)
 	}
-	if want := "186276"; result != want {
-		t.Errorf("got %s, want %s", result, want)
-	}
-}
-
-func TestPart02(t *testing.T) {
-	result := Part02(example)
-	if result == util.NotImplemented {
-		t.Skip(util.NotImplemented)
-	}
-	if want := "193050"; result != want {
-		t.Errorf("got %s, want %s", result, want)
+	if want := "193050"; second != want {
+		t.Errorf("part 2: got %s, want %s", second, want)
 	}
 }

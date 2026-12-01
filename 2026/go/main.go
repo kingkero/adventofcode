@@ -26,24 +26,21 @@ import (
 
 const year = 2026
 
-type Day struct {
-	Part01 func([]string) string
-	Part02 func([]string) string
-}
+type Day func([]string) (string, string)
 
 var days = []Day{
-	{day01.Part01, day01.Part02},
-	{day02.Part01, day02.Part02},
-	{day03.Part01, day03.Part02},
-	{day04.Part01, day04.Part02},
-	{day05.Part01, day05.Part02},
-	{day06.Part01, day06.Part02},
-	{day07.Part01, day07.Part02},
-	{day08.Part01, day08.Part02},
-	{day09.Part01, day09.Part02},
-	{day10.Part01, day10.Part02},
-	{day11.Part01, day11.Part02},
-	{day12.Part01, day12.Part02},
+	day01.Solve,
+	day02.Solve,
+	day03.Solve,
+	day04.Solve,
+	day05.Solve,
+	day06.Solve,
+	day07.Solve,
+	day08.Solve,
+	day09.Solve,
+	day10.Solve,
+	day11.Solve,
+	day12.Solve,
 }
 
 func main() {
@@ -85,8 +82,7 @@ func solveDay(i *aocutil.Input, writer *tabwriter.Writer, number int, day Day) {
 	}
 
 	start := time.Now()
-	result01 := day.Part01(lines)
-	result02 := day.Part02(lines)
+	result01, result02 := day(lines)
 	elapsed := time.Since(start)
 
 	// skip days that are not started yet
