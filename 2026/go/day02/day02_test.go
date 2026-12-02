@@ -8,18 +8,27 @@ import (
 	"github.com/kingkero/adventofcode/2026/go/util"
 )
 
-var example = []string{}
+var example = []string{"obbvb"}
 
 func TestExampleSolve(t *testing.T) {
-	first, second := Solve(example)
-	if first == util.NotImplemented && second == util.NotImplemented {
-		t.Skip(util.NotImplemented)
+	example, _ := Solve([]string{"obbvb"})
+	if want := "16"; example != want {
+		t.Errorf("first example was %v; want %v", example, want)
 	}
-	if want := ""; first != want {
-		t.Errorf("part 1: got %s, want %s", first, want)
+
+	example, _ = Solve([]string{"roygbv"})
+	if want := "11"; example != want {
+		t.Errorf("second example was %v; want %v", example, want)
 	}
-	if want := ""; second != want {
-		t.Errorf("part 2: got %s, want %s", second, want)
+
+	example, _ = Solve([]string{"vbgyor"})
+	if want := "30"; example != want {
+		t.Errorf("third example was %v; want %v", example, want)
+	}
+
+	example, _ = Solve([]string{"vvvvvv"})
+	if want := "35"; example != want {
+		t.Errorf("fourth example was %v; want %v", example, want)
 	}
 }
 
